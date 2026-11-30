@@ -8,7 +8,7 @@
 <title>붉은 실의 밤</title>
 <meta name="description" content="몰려오는 귀신을 피해 달리며, 지나간 자리에 남는 붉은 실로 한 바퀴 감싸 한꺼번에 봉인합니다. 새벽까지 8분을 버티세요.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700&display=swap">
-<link rel="stylesheet" href="style.c506e8b0.css">
+<link rel="stylesheet" href="style.675e01e7.css">
 </head>
 <body>
 <div id="app">
@@ -75,7 +75,7 @@
 <div class="pop hidden" id="popStart"><div class="box">
   <h2>출발 준비</h2>
   <div class="label">퇴마사</div><div class="chars" id="charList"></div>
-  <div class="label">여정</div><div class="mute" id="jInfo"></div><div class="row" id="nightList"></div>
+  <div class="label">여정 지도</div><div class="jmap" id="jMap"></div><div class="mute" id="jNext"></div><div class="mute" id="jInfo"></div><div class="row" id="nightList"></div>
   <button class="btn primary" id="btnGo" type="button">출발</button>
   <button class="btn" data-close="popStart" type="button">닫기</button>
 </div></div>
@@ -119,6 +119,7 @@
     <li>깊은 밤일수록 봉인 파동이 넓어지고 둘레 귀신까지 다치게 합니다.</li>
     <li>보스는 공격 전에 바닥에 붉은 범위를 그립니다. 범위 밖으로 비키세요. <b>보스를 실로 감싸면 3초 묶여</b> 움직이지 못하고 피해를 2배 받습니다. 오래 안 묶으면 점점 사나워집니다.</li>
     <li>밤은 산골 마을 → 대숲 → 폐사찰을 돕니다. 폐사찰의 <b>동자 귀신은 실을 넘지 못하고</b>, 독 두꺼비는 봉인하면 독이 안 남습니다. 거미줄 · 독 바닥은 실로 감싸면 걷힙니다.</li>
+    <li>장마다 7:30 에 우두머리가 나옵니다. 잡으면 출발 창의 여정 지도에 도장이 찍힙니다.</li>
     <li>쓰러지면 그 밤을 처음부터 다시 합니다. 레벨 · 스킬과 엽전은 남습니다.</li>
     <li>PC 는 WASD · 화살표로도 움직입니다.</li>
   </ul>
@@ -129,6 +130,6 @@
 
 <div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/zzfx@1.3.2/ZzFXMicro.min.js"></script>
-<script src="app.e053aa51.js"></script>
+<script src="app.f11e0a7d.js"></script>
 </body>
 </html>
