@@ -8,7 +8,7 @@
 <title>붉은 실의 밤</title>
 <meta name="description" content="몰려오는 귀신을 피해 달리며, 지나간 자리에 남는 붉은 실로 한 바퀴 감싸 한꺼번에 봉인합니다. 새벽까지 8분을 버티세요.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700&display=swap">
-<link rel="stylesheet" href="style.c84eadbd.css">
+<link rel="stylesheet" href="style.30cbb378.css">
 </head>
 <body>
 <div id="app">
@@ -35,6 +35,7 @@
       <div class="hud">
         <div class="xp"><i id="hXp"></i></div>
         <div class="thr" title="실 길이"><i id="hThr"></i></div>
+                <div id="hGrdBox" class="grd hidden"><b>한</b><div class="gb"><i id="hGrd"></i></div></div>
         <div class="hrow"><b id="hLv">Lv 1</b><b id="hTime" class="time">0:00</b><span id="hKill">처치 0</span><button class="pause" id="btnPause" type="button" aria-label="멈춤">❚❚</button></div>
         <div class="chips" id="hSkills"></div>
                 <div id="bossBar" class="hidden"><div class="bbt"><b id="bbName">장산범</b><span id="bbState">실로 감싸면 묶입니다</span></div><div class="bb"><i id="bbFill"></i></div></div>
@@ -137,6 +138,7 @@
     <li>보스는 공격 전에 바닥에 붉은 범위를 그립니다. 범위 밖으로 비키세요. <b>보스를 실로 감싸면 3초 묶여</b> 움직이지 못하고 피해를 2배 받습니다. 오래 안 묶으면 점점 사나워집니다.</li>
     <li>밤은 산골 마을 → 대숲 → 폐사찰을 돕니다. 폐사찰의 <b>동자 귀신은 실을 넘지 못하고</b>, 독 두꺼비는 봉인하면 독이 안 남습니다. 거미줄 · 독 바닥은 실로 감싸면 걷힙니다.</li>
     <li>스킬이 Lv 3 에 오르면 <b>갈래</b> 둘 중 하나를 고릅니다. 갈래를 고른 스킬은 고리를 닫을 때 고리 한가운데서 한 번 더 나갑니다(봉인 울림).</li>
+    <li>둘째 밤부터 <b>한 막대</b>가 생깁니다. 고리를 닫지 않으면 차고, 다 차면 <b>원귀</b>가 나타나 한 덩이를 던집니다. 원귀는 스킬이 반만 듣고, <b>실로 감싸면 바로 풀려</b> 넋과 HP 를 줍니다. 고리를 닫으면 막대가 비워집니다.</li>
     <li>장마다 7:30 에 우두머리가 나옵니다. 잡으면 출발 창의 여정 지도에 도장이 찍힙니다.</li>
     <li>우두머리 · 정예는 <b>장비</b>를 떨굽니다. 타이틀의 [장비]에서 끼면 모든 밤에 듣습니다. 실 길이 · 봉인 위력 · 묶임 시간 같은 실 능력도 붙습니다. <b>전설</b> 장비는 칸마다 고유 실 능력(불씨 고리 · 옭매듭 · 날랜 매듭 · 넋 그물)을 하나 더 가집니다. 쓰러져도 챙긴 장비는 남습니다.</li>
     <li>밤이 끝나면 <b>넋 조각</b>을 받습니다(봉인 · 우두머리일수록 많이). 신당 아래 <b>특성 나무</b>(실 · 무기 · 몸)를 위에서부터 엽니다. ★ 칸은 실과 맞물린 고유 능력입니다.</li>
@@ -150,6 +152,6 @@
 
 <div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/zzfx@1.3.2/ZzFXMicro.min.js"></script>
-<script src="app.200b0067.js"></script>
+<script src="app.2c1a203e.js"></script>
 </body>
 </html>
