@@ -8,7 +8,7 @@
 <title>붉은 실의 밤</title>
 <meta name="description" content="몰려오는 귀신을 피해 달리며, 지나간 자리에 남는 붉은 실로 한 바퀴 감싸 한꺼번에 봉인합니다. 새벽까지 8분을 버티세요.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700&display=swap">
-<link rel="stylesheet" href="style.30cbb378.css">
+<link rel="stylesheet" href="style.c9cb6300.css">
 </head>
 <body>
 <div id="app">
@@ -70,6 +70,7 @@
       <div class="mute" id="rSave"></div>
     </div>
     <button class="btn primary" id="btnAgain" type="button">한 판 더</button>
+    <button class="btn endless hidden" id="btnEndless" type="button">끝없는 밤 · 계속 버티기</button>
     <div class="row"><button class="btn" id="btnShrine2" type="button">신당</button><button class="btn" id="btnGear2" type="button">장비</button><button class="btn" id="btnHome" type="button">타이틀로</button></div>
     <button class="btn" id="btnTree2" type="button">특성 나무</button>
   </section>
@@ -138,6 +139,7 @@
     <li><b>크게 감싼 고리는 봉인진으로 잠깐 남습니다.</b> 그 안으로 들어온 귀신도 봉인됩니다. 봉인진 안으로 물러나 따라오는 무리를 끌어들이세요. 깊은 밤일수록 봉인진이 쉽게 생기고 오래 갑니다.</li>
     <li>보스는 공격 전에 바닥에 붉은 범위를 그립니다. 범위 밖으로 비키세요. <b>보스를 실로 감싸면 3초 묶여</b> 움직이지 못하고 피해를 2배 받습니다. 오래 안 묶으면 점점 사나워집니다.</li>
     <li>밤은 산골 마을 → 대숲 → 폐사찰을 돕니다. 폐사찰의 <b>동자 귀신은 실을 넘지 못하고</b> 실에 기댄 채 고리를 닫으면 함께 감깁니다. 독 두꺼비는 봉인하면 독이 안 남습니다. 거미줄 · 독 바닥은 실로 감싸면 걷힙니다. 둘째 밤부터는 고리를 닫을 때 가장자리에 붙은 귀신이 실에 감겨 잠깐 멈추고(닿아도 안 아픔), 파동 안 독 바닥도 걷힙니다.</li>
+    <li>새벽을 보면 <b>끝없는 밤</b>에 들어갈 수 있습니다. 1분마다 단이 올라 귀신이 세지고, <b>귀신을 가둔 고리를 닫을수록 다음 단이 늦춰집니다.</b> 쓰러져도 여정은 다음 밤 그대로입니다.</li>
     <li>스킬이 Lv 3 에 오르면 <b>갈래</b> 둘 중 하나를 고릅니다. 갈래를 고른 스킬은 고리를 닫을 때 고리 한가운데서 한 번 더 나갑니다(봉인 울림).</li>
     <li>둘째 밤부터는 보스 둘레를 <b>실로 3/4 넘게 두르면</b> 고리를 다 닫지 않아도 묶입니다(보스 둘레 붉은 호가 찹니다). 묶을 때마다 보스에 <b>매듭 자국</b>이 남아 공격이 20%씩 약해집니다(셋까지).</li>
     <li>둘째 밤부터 <b>귀신을 가둔 고리를 닫으면 넋 방패</b>가 생깁니다. 가둔 수만큼 쌓이고(최대 HP 의 60%까지) 귀신에게 맞으면 HP 보다 먼저 깎입니다. 시간이 지나면 스러지니 계속 감싸세요.</li>
@@ -158,6 +160,6 @@
 
 <div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/zzfx@1.3.2/ZzFXMicro.min.js"></script>
-<script src="app.1130ee5d.js"></script>
+<script src="app.9313a467.js"></script>
 </body>
 </html>
