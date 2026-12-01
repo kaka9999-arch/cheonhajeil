@@ -8,7 +8,7 @@
 <title>여덟 깃발 2</title>
 <meta name="description" content="여덟 세력이 다투는 대륙을 정복합니다. 전투는 손으로 치릅니다 — 부대를 끌어 깃발을 쥐고, 상성을 맞붙이고, 스킬을 떨어뜨리세요.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700&display=swap">
-<link rel="stylesheet" href="style.d8243a16.css">
+<link rel="stylesheet" href="style.6aada5ef.css">
 </head>
 <body>
 <div id="app">
@@ -40,6 +40,7 @@
 
   <section class="screen hidden" id="scrPick">
     <div class="pickHead"><button class="btn small" id="pickBack" type="button">◀ 뒤로</button><h2>세력 고르기</h2></div>
+    <div class="diffBox"><div class="diffSeg" id="pickDiff" role="group" aria-label="난이도"></div><p class="diffTx" id="pickDiffTx"></p></div>
     <p class="mute center">고른 세력의 병종 셋으로 시작합니다. 세력마다 특성과 스킬이 다릅니다.</p>
     <div id="pickList"></div>
   </section>
@@ -195,6 +196,7 @@
   <ul class="tips">
     <li><b>시대</b>: 통일하면 원정이 끝나지 않고 다음 시대(새 대륙)로 넘어갑니다. 부대 · 병종 · 금화 절반을 데려가고, 적은 시대마다 더 세집니다. 훈련 최고 단계도 시대마다 +1 입니다.</li>
     <li><b>명성</b>: 이긴 전투(+1, 세력 땅 +2, 수도 +6, 방어 +2)와 통일한 시대(+15 × 시대)마다 받습니다. 원정이 끝나도 남습니다.</li>
+    <li><b>난이도</b>: 세력을 고를 때 정합니다. 쉬움은 적 단계 −1(명성 · 점수 ×0.7), 어려움은 세력 군대 단계 +1(명성 · 점수 ×1.5)입니다. 원정이 끝날 때까지 그대로입니다.</li>
     <li><b>본영</b>: 명성으로 시설을 올리면 다음 원정부터 늘 강해집니다(시작 금화 · 사기 · 깃발 속도 · 보충 · 쿨타임 · 훈련 · 부대 칸).</li>
     <li><b>병종 도감</b>: 수도를 빼앗아 얻은 병종은 도감에 남아 다음 원정부터 바로 모집할 수 있습니다. 24종을 모아 보세요.</li>
     <li>수도를 잃으면 원정이 끝나고 점수가 순위표에 오릅니다. 점수는 시대가 높을수록 크게 쌓입니다.</li>
@@ -216,6 +218,6 @@
 <div id="toast" class="hidden"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/zzfx@1.3.2/ZzFXMicro.min.js"></script>
-<script src="app.c4332bbf.js"></script>
+<script src="app.37b6c676.js"></script>
 </body>
 </html>
