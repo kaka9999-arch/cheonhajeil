@@ -8,7 +8,7 @@
 <title>여덟 깃발 2</title>
 <meta name="description" content="여덟 세력이 다투는 대륙을 정복합니다. 전투는 손으로 치릅니다 — 부대를 끌어 깃발을 쥐고, 상성을 맞붙이고, 스킬을 떨어뜨리세요.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700&display=swap">
-<link rel="stylesheet" href="style.f1fa2326.css">
+<link rel="stylesheet" href="style.644c6171.css">
 </head>
 <body>
 <div id="app">
@@ -77,6 +77,11 @@
       <div class="bhint" id="bHint">끌어서 이동 · 적 위에 놓으면 공격<br>상성 보 ▶ 기 ▶ 궁 ▶ 보</div>
       <button id="btnSkill" type="button"><b id="skName">스킬</b><small id="skCd">준비</small><i id="skRing"></i></button>
       <div id="banner" class="hidden"></div>
+      <div id="prep" class="hidden">
+        <div class="prepHead"><b id="prepFoe">적 진형</b><span id="prepT">3초</span></div>
+        <div class="prepForms" id="prepForms"><button type="button" data-form="line">일자</button><button type="button" data-form="wedge">쐐기</button><button type="button" data-form="wings">양날개</button><button type="button" data-form="square">방진</button></div>
+        <div class="prepRow"><span>진형을 고르거나 부대를 끌어 놓으세요</span><button type="button" id="prepGo">개전!</button></div>
+      </div>
     </div>
   </section>
 </div>
@@ -188,6 +193,7 @@
     <li><b>기병 돌격</b>: 0.8 초 넘게 달린 기병이 부딪히면 잠깐 피해 ×2 입니다.</li>
     <li><b>궁병</b>은 멀리서 쏩니다. 움직이면서도 쏘지만 느려집니다. 기병이 오면 물러나세요.</li>
     <li><b>전장 장애물</b>: 평원이 아니면 점선 덩이가 놓입니다. 들어가면 느려지지만 쓸모도 있습니다 — 숲 <b>덤불</b>은 화살 피해 −35%, 구릉 <b>언덕</b> 위 궁병은 사거리 +25%, 산 <b>바위</b>는 −50%로 크게 느려지고, 늪 <b>진흙</b>은 나가만 그대로 지납니다.</li>
+    <li><b>개전 준비</b>: 첫 승리 뒤부터 싸움 전 3초 동안 진형(일자 · 쐐기 · 양날개 · 방진)을 고르거나 부대를 끌어 놓습니다. 적 진형을 보고 맞추세요 — 고른 진형은 다음 전투에도 그대로이고, 「개전!」을 누르면 바로 시작합니다.</li>
     <li><b>스킬</b>: 오른쪽 아래 단추를 누르고 전장을 누르면 그 자리에 떨어집니다. 세력마다 다릅니다.</li>
     <li>싸우는 중인 부대도 새 명령을 받으면 빠져나옵니다(그동안 맞습니다).</li>
     <li>2분 30초가 지나면 사기가 높은 쪽이 이깁니다.</li>
@@ -232,6 +238,6 @@
 <div id="toast" class="hidden"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/zzfx@1.3.2/ZzFXMicro.min.js"></script>
-<script src="app.f880036a.js"></script>
+<script src="app.72f50962.js"></script>
 </body>
 </html>
