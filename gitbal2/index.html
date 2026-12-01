@@ -8,7 +8,7 @@
 <title>여덟 깃발 2</title>
 <meta name="description" content="여덟 세력이 다투는 대륙을 정복합니다. 전투는 손으로 치릅니다 — 부대를 끌어 깃발을 쥐고, 상성을 맞붙이고, 스킬을 떨어뜨리세요.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700&display=swap">
-<link rel="stylesheet" href="style.d10ec661.css">
+<link rel="stylesheet" href="style.823a54c4.css">
 </head>
 <body>
 <div id="app">
@@ -20,6 +20,8 @@
       <div class="kv"><span>이름</span><b id="tNick">무명</b></div>
       <div class="kv"><span>최고 점수</span><b id="tBest">-</b></div>
       <div class="kv"><span>통일한 세력</span><b id="tWon">-</b></div>
+      <div class="kv"><span>명성</span><b id="tFame">0</b></div>
+      <div class="kv"><span>병종 도감</span><b id="tDex">0/24</b></div>
       <div class="kv" id="tCampRow"><span>지금 원정</span><b id="tCamp">없음</b></div>
       <div class="mute" id="tCloud">저장: 확인 중…</div>
     </div>
@@ -30,6 +32,7 @@
     </div>
     <button class="btn primary" id="btnCont" type="button">원정 이어 하기</button>
     <button class="btn gold" id="btnNew" type="button">새 원정</button>
+    <button class="btn" id="btnBase" type="button">본영 · 도감 <b id="tFame2">명성 0</b></button>
     <div class="row"><button class="btn" id="btnRank" type="button">순위표</button><button class="btn" id="btnHelp" type="button">하는 법</button></div>
     <div class="row"><button class="btn" id="btnNick" type="button">이름 바꾸기</button><button class="btn" id="btnSound" type="button">소리 끄기</button></div>
   </section>
@@ -42,6 +45,7 @@
 
   <section class="screen hidden" id="scrMap">
     <div class="mbar">
+      <span class="chip gold"><small>시대</small><b id="mEra">1</b></span>
       <span class="chip"><small>턴</small><b id="mTurn">1</b></span>
       <span class="chip gold"><small>금화</small><b id="mGold">0</b></span>
       <span class="chip"><small>땅</small><b id="mLand">0</b></span>
@@ -116,6 +120,24 @@
   <button class="btn primary" id="enGo" type="button">타이틀로</button>
 </div></div>
 
+<div class="pop hidden" id="popEra"><div class="popIn">
+  <h2 id="erTitle">대륙 통일!</h2>
+  <canvas id="erArt" width="320" height="120"></canvas>
+  <div id="erBody"></div>
+  <button class="btn primary" id="erNext" type="button">다음 시대로</button>
+  <button class="btn" id="erStop" type="button">여기서 마치기(점수 올리기)</button>
+</div></div>
+
+<div class="pop hidden" id="popBase"><div class="popIn">
+  <h2>본영 <small id="bsFame"></small></h2>
+  <div class="mute">명성은 원정이 끝나도 남습니다. 본영 시설은 다음 원정부터 늘 적용됩니다.</div>
+  <div id="bsList"></div>
+  <h3>병종 도감 <small class="mute" id="bsDexN"></small></h3>
+  <div class="mute">한 번 손에 넣은 병종은 다음 원정부터 처음부터 모집할 수 있습니다. 수도를 빼앗아 모으세요.</div>
+  <div class="dexGrid" id="bsDex"></div>
+  <button class="btn" type="button" data-close="popBase">닫기</button>
+</div></div>
+
 <div class="pop hidden" id="popMenu"><div class="popIn">
   <h2>메뉴</h2>
   <button class="btn" id="mnTitle" type="button">타이틀로(원정은 저장됩니다)</button>
@@ -160,10 +182,18 @@
     <li>다른 세력도 서로 싸웁니다. 우리 땅을 치러 오면 다음 턴 시작에 <b>방어전</b>을 치릅니다. 지면 그 땅을 잃고, 수도를 잃으면 원정이 끝납니다.</li>
     <li>살아남은 병사만 다음 싸움에 나갑니다. 턴마다 40% 는 공짜로 차고, 나머지는 금화로 보충합니다.</li>
     <li>금화로 부대를 훈련하면(최대 5단계) 공격 · 체력이 단계마다 +12% 입니다.</li>
-    <li>가운데 <b>왕도</b>(왕관)는 수입이 큽니다. 모든 세력을 무너뜨리면 통일입니다.</li>
+    <li>가운데 <b>왕도</b>(왕관)는 수입이 큽니다. 모든 세력을 무너뜨리면 그 시대의 통일입니다.</li>
+  </ul>
+  <h3>오래 하는 법 — 시대 · 명성 · 본영</h3>
+  <ul class="tips">
+    <li><b>시대</b>: 통일하면 원정이 끝나지 않고 다음 시대(새 대륙)로 넘어갑니다. 부대 · 병종 · 금화 절반을 데려가고, 적은 시대마다 더 세집니다. 훈련 최고 단계도 시대마다 +1 입니다.</li>
+    <li><b>명성</b>: 이긴 전투(+1, 세력 땅 +2, 수도 +6, 방어 +2)와 통일한 시대(+15 × 시대)마다 받습니다. 원정이 끝나도 남습니다.</li>
+    <li><b>본영</b>: 명성으로 시설을 올리면 다음 원정부터 늘 강해집니다(시작 금화 · 사기 · 깃발 속도 · 보충 · 쿨타임 · 훈련 · 부대 칸).</li>
+    <li><b>병종 도감</b>: 수도를 빼앗아 얻은 병종은 도감에 남아 다음 원정부터 바로 모집할 수 있습니다. 24종을 모아 보세요.</li>
+    <li>수도를 잃으면 원정이 끝나고 점수가 순위표에 오릅니다. 점수는 시대가 높을수록 크게 쌓입니다.</li>
   </ul>
   <h3>점수</h3>
-  <div class="mute">땅 × 20 + 무너뜨린 세력 × 300 + 이긴 전투 × 15. 통일하면 3000 에 빨리 할수록(60턴 아래 한 턴마다 50) 더합니다.</div>
+  <div class="mute">시대마다 땅 × 20 + 무너뜨린 세력 × 300 + 이긴 전투 × 15 를 쌓고, 통일하면 3000 에 빨리 할수록(시대 안 40턴 아래 한 턴마다 50) 더합니다. 시대가 높을수록 배수(2시대 ×1.5 · 3시대 ×2 …)가 붙습니다.</div>
   <div class="mute credit">병사 · 성 · 지형 그림은 여덟 깃발 1편의 것을 그대로 씁니다.</div>
   <button class="btn" type="button" data-close="popHelp">닫기</button>
 </div></div>
@@ -179,6 +209,6 @@
 <div id="toast" class="hidden"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/zzfx@1.3.2/ZzFXMicro.min.js"></script>
-<script src="app.3b72f289.js"></script>
+<script src="app.c5cefc0f.js"></script>
 </body>
 </html>
