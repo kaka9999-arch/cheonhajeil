@@ -8,7 +8,7 @@
 <title>붉은 실의 밤</title>
 <meta name="description" content="몰려오는 귀신을 피해 달리며, 지나간 자리에 남는 붉은 실로 한 바퀴 감싸 한꺼번에 봉인합니다. 새벽까지 8분을 버티세요.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700&display=swap">
-<link rel="stylesheet" href="style.3a9d1eb0.css">
+<link rel="stylesheet" href="style.0d92b968.css">
 </head>
 <body>
 <div id="app">
@@ -100,6 +100,7 @@
   <h2>장비<small class="mute">가방 <b id="gCount">0</b>/40 · 엽전 <b id="gCoins">0</b></small></h2>
   <div class="mute">우두머리 · 정예가 떨굽니다. 낀 장비는 모든 밤에 듣습니다.</div>
   <div class="gslots" id="gSlots"></div>
+  <div class="gmotif" id="gMotif"></div>
   <div class="gdet hidden" id="gDet"><b id="gdName"></b><ul id="gdList"></ul><div class="gdiff hidden" id="gdDiff"></div><div class="mute" id="gdCmp"></div>
     <div class="row"><button class="btn" id="btnGEq" type="button">끼기</button><button class="btn" id="btnGSalv" type="button">분해</button></div></div>
   <div class="label">가방</div>
@@ -157,7 +158,7 @@
     <li>장산범이 금빛 물결을 그리면 <b>범 울음</b> — 둘레 귀신이 무녀 쪽으로 한꺼번에 몰려옵니다. 아프지는 않고 2초 동안 느려지니 <b>한 바퀴 감쌀 기회</b>입니다.</li>
     <li>장마다 7:30 에 우두머리가 나옵니다. 잡으면 출발 창의 여정 지도에 도장이 찍힙니다.</li>
     <li>구미호는 오래 못 묶으면 <b>분신</b> 둘을 세웁니다. 공격 예고를 내는 쪽이 진짜입니다. 분신은 스킬로 안 지워지고 실로 감싸면 흩어집니다. 진짜를 묶으면 분신이 다 사라집니다.</li>
-    <li>우두머리 · 정예는 <b>장비</b>를 떨굽니다. 타이틀의 [장비]에서 끼면 모든 밤에 듣습니다. 실 길이 · 봉인 위력 · 묶임 시간 같은 실 능력도 붙습니다. <b>전설</b> 장비는 칸마다 고유 실 능력(불씨 고리 · 옭매듭 · 날랜 매듭 · 넋 그물)을 하나 더 가집니다. 쓰러져도 챙긴 장비는 남습니다.</li>
+    <li>우두머리 · 정예는 <b>장비</b>를 떨굽니다. 타이틀의 [장비]에서 끼면 모든 밤에 듣습니다. 실 길이 · 봉인 위력 · 묶임 시간 같은 실 능력도 붙습니다. <b>전설</b> 장비는 칸마다 고유 실 능력(불씨 고리 · 옭매듭 · 날랜 매듭 · 넋 그물)을 하나 더 가집니다. 장비마다 <b>무늬</b>(구름 · 학 · 매화)가 있어 같은 무늬 두 칸을 끼면 <b>짝</b> 효과가 납니다(구름: 큰 고리 넋 배수 · 학: 묶임 시간 · 매화: 봉인 회복, 넷이면 두 배). 쓰러져도 챙긴 장비는 남습니다.</li>
     <li>밤이 끝나면 <b>넋 조각</b>을 받습니다(봉인 · 우두머리일수록 많이). 신당 아래 <b>특성 나무</b>(실 · 무기 · 몸)를 위에서부터 엽니다. ★ 칸은 실과 맞물린 고유 능력입니다.</li>
     <li>퇴마사마다 <b>실 고유 능력</b>이 하나 있습니다. 연이 넋 부르기(넋 배수 +0.1) · 돌쇠 큰 울림(봉인 파동이 넓고 둘레 귀신 기절 · 기절시킨 수만큼 회복) · 해랑 긴 실(실 +20% · 봉인 때 잠깐 무적 · 회복) · 무진 염주 터짐(고리 한가운데서 염주알이 사방으로 터지고 맞힐 때마다 회복 — 폐사찰에서 새벽을 보면 열림). 모두 귀신을 가둔 고리를 닫아야 나옵니다.</li>
     <li>쓰러지면 그 밤을 처음부터 다시 합니다. 레벨 · 스킬과 엽전은 남습니다.</li>
@@ -190,6 +191,6 @@
 
 <div id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/zzfx@1.3.2/ZzFXMicro.min.js"></script>
-<script src="app.af5aac6d.js"></script>
+<script src="app.f26321c6.js"></script>
 </body>
 </html>
