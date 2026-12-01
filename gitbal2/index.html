@@ -8,7 +8,7 @@
 <title>여덟 깃발 2</title>
 <meta name="description" content="여덟 세력이 다투는 대륙을 정복합니다. 전투는 손으로 치릅니다 — 부대를 끌어 깃발을 쥐고, 상성을 맞붙이고, 스킬을 떨어뜨리세요.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700&display=swap">
-<link rel="stylesheet" href="style.823a54c4.css">
+<link rel="stylesheet" href="style.d8243a16.css">
 </head>
 <body>
 <div id="app">
@@ -22,6 +22,7 @@
       <div class="kv"><span>통일한 세력</span><b id="tWon">-</b></div>
       <div class="kv"><span>명성</span><b id="tFame">0</b></div>
       <div class="kv"><span>병종 도감</span><b id="tDex">0/24</b></div>
+      <div class="kv"><span>장수 도감</span><b id="tHero">0/160</b></div>
       <div class="kv" id="tCampRow"><span>지금 원정</span><b id="tCamp">없음</b></div>
       <div class="mute" id="tCloud">저장: 확인 중…</div>
     </div>
@@ -48,10 +49,10 @@
       <span class="chip gold"><small>시대</small><b id="mEra">1</b></span>
       <span class="chip"><small>턴</small><b id="mTurn">1</b></span>
       <span class="chip gold"><small>금화</small><b id="mGold">0</b></span>
-      <span class="chip"><small>땅</small><b id="mLand">0</b></span>
+      <span class="chip"><small>고을</small><b id="mLand">0</b></span>
       <span class="chip"><small>무너뜨림</small><b id="mCaps">0/7</b></span>
     </div>
-    <div class="mapWrap"><canvas id="mapCv"></canvas><div class="legend" id="mLegend"></div></div>
+    <div class="mapWrap"><canvas id="mapCv"></canvas><div class="legend" id="mLegend"></div><div class="mzoom"><button class="btn small" id="mzIn" type="button" aria-label="지도 키우기">＋</button><button class="btn small" id="mzOut" type="button" aria-label="지도 줄이기">－</button><button class="btn small" id="mzHome" type="button" aria-label="우리 수도로">수도</button></div></div>
     <div class="box info" id="mInfo"></div>
     <div class="row3">
       <button class="btn" id="btnArmy" type="button">부대 <b id="mArmyN">0</b></button>
@@ -83,6 +84,7 @@
   <div class="mute" id="arGold"></div>
   <div class="row"><button class="btn gold" id="arRefill" type="button">모두 보충</button><button class="btn" id="arRecruit" type="button">새 부대 모집</button></div>
   <div id="arList"></div>
+  <div id="arHero" class="hidden"><h3 id="ahTitle">장수 고르기</h3><div class="mute">부대에 붙이면 공격 · 체력이 오르고 전장 앞줄에 섭니다. 같은 병종이면 +10% 더.</div><div class="heroGrid" id="ahList"></div><button class="btn" id="ahNone" type="button">장수 떼기</button></div>
   <div id="arPick" class="hidden"><h3>모집할 병종</h3><div class="mute">무너뜨린 세력의 병종도 모집할 수 있습니다.</div><div id="arPickList"></div></div>
   <button class="btn" type="button" data-close="popArmy">닫기</button>
 </div></div>
@@ -135,6 +137,9 @@
   <h3>병종 도감 <small class="mute" id="bsDexN"></small></h3>
   <div class="mute">한 번 손에 넣은 병종은 다음 원정부터 처음부터 모집할 수 있습니다. 수도를 빼앗아 모으세요.</div>
   <div class="dexGrid" id="bsDex"></div>
+  <h3>장수 도감 <small class="mute" id="bsHeroN"></small></h3>
+  <div class="mute">설득해 데려온 장수는 다음 원정에도 1단계로 따라옵니다. 수도를 빼앗으면 그 세력 가장 높은 장수를 설득할 기회가 옵니다.</div>
+  <div class="dexGrid heroes" id="bsHero"></div>
   <button class="btn" type="button" data-close="popBase">닫기</button>
 </div></div>
 
@@ -176,7 +181,9 @@
   </ul>
   <h3>정복 지도</h3>
   <ul class="tips">
-    <li>한 턴에 우리 땅과 맞닿은 땅 하나를 칩니다(금빛 점선). 이기면 그 땅을 얻습니다.</li>
+    <li>1편과 같은 대륙(996칸)을 고을 100개로 나눴습니다. 한 턴에 우리 고을과 맞닿은 고을 하나를 칩니다. 지도를 끌어 옮기고 두 손가락으로 키울 수 있습니다.</li>
+    <li><b>귀순</b>: 우리 고을 둘 이상과 맞닿은 약한 중립 고을은 턴 끝에 스스로 넘어옵니다.</li>
+    <li><b>장수</b>: 부대에 붙이면 공격 · 체력이 오르고(등급 × 8% + 단계 × 2%, 같은 병종이면 +10%) 전장 앞줄에 섭니다. 이기면 단계가 오릅니다. 적 장수를 이기면 주사위로 설득해 데려오고, 데려온 장수는 도감에 남아 다음 원정에도 따라옵니다(160명).</li>
     <li>싸우기 전에 <b>기세 굴림</b>: 주사위 셋 합 11 이상이면 사기 +20, 16 이상이면 +35 입니다.</li>
     <li><b>수도</b>(성 그림)를 빼앗으면 그 세력이 무너지고, 남은 땅이 전부 내 것이 되며, 그 세력의 병종을 모집할 수 있습니다.</li>
     <li>다른 세력도 서로 싸웁니다. 우리 땅을 치러 오면 다음 턴 시작에 <b>방어전</b>을 치릅니다. 지면 그 땅을 잃고, 수도를 잃으면 원정이 끝납니다.</li>
@@ -209,6 +216,6 @@
 <div id="toast" class="hidden"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/zzfx@1.3.2/ZzFXMicro.min.js"></script>
-<script src="app.c5cefc0f.js"></script>
+<script src="app.c4332bbf.js"></script>
 </body>
 </html>
